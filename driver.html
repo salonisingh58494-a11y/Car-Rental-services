@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driver Details</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter, sans-serif;
+}
+body{
+  background:#f7f8fa;
+}
+
+/* ================= HEADER ================= */
+header{
+  background:#0077b6;
+  padding:14px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo img{width:36px}
+
+.right-header{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.menu{
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* MENU DROPDOWN */
+.menu-box{
+  position:absolute;
+  top:60px;
+  right:30px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+  display:none;
+  overflow:hidden;
+  z-index:10;
+}
+.menu-box a{
+  display:block;
+  padding:12px 20px;
+  text-decoration:none;
+  color:#333;
+}
+.menu-box a:hover{
+  background:#0077b6;
+  color:#fff;
+}
+
+/* ================= STEPS ================= */
+.steps{
+  display:flex;
+  justify-content:center;
+  margin:30px 0;
+}
+.steps a{
+  padding:12px 25px;
+  border-radius:30px;
+  margin:0 5px;
+  text-decoration:none;
+  border:1px solid #ddd;
+  color:#555;
+  transition:.3s;
+}
+.steps a:hover,
+.steps a.active{
+  background:#0077b6;
+  color:#fff;
+}
+
+/* ================= MAIN LAYOUT ================= */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:25px;
+}
+
+/* LEFT CARD */
+.card{
+  background:#fff;
+  border-radius:14px;
+  padding:20px;
+}
+.card h2{margin-bottom:20px}
+
+.input-group{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:15px;
+}
+input, textarea{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+textarea{height:120px}
+
+/* ================= RIGHT PANEL ================= */
+.summary{
+  background:#fff;
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 12px 30px rgba(0,0,0,.06);
+  height:fit-content;
+  position:sticky;
+  top:20px;
+}
+
+.total{
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.book-btn{
+  width:100%;
+  padding:14px;
+  background:#0077b6;
+  border:none;
+  color:#fff;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+.book-btn:hover{background:#005f8e}
+
+/* CAR SUMMARY */
+.summary-card{
+  display:flex;
+  gap:14px;
+  margin:20px 0;
+  padding:15px;
+  border-radius:12px;
+  background:#f7f9fb;
+}
+.summary-card img{width:85px}
+
+/* DESTINATION */
+.destination{
+  border-top:1px solid #eee;
+  padding-top:15px;
+}
+.dest-row{
+  display:flex;
+  gap:12px;
+  margin-bottom:16px;
+}
+.dest-row i{
+  font-size:18px;
+  color:#0077b6;
+}
+.dest-row small{
+  font-size:11px;
+  color:#999;
+}
+.dest-row p{
+  font-size:13px;
+  color:#444;
+}
+
+/* DISCOUNT */
+.discount{
+  margin-top:20px;
+}
+.discount h4{
+  font-size:14px;
+  margin-bottom:10px;
+}
+.discount-box{
+  display:flex;
+  gap:8px;
+}
+.discount-box input{
+  flex:1;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+.discount-box button{
+  padding:8px 12px;
+  min-width:65px;
+  border:none;
+  border-radius:8px;
+  background:#dcdfe3;
+  color:#777;
+  cursor:not-allowed;
+}
+.discount-box button.active{
+  background:#0077b6;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .container{
+    grid-template-columns:1fr;
+  }
+  .summary{
+    position:relative;
+    margin-top:20px;
+  }
+  .input-group{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <img src="images/Vector (4).png">
+    <strong>Logoipsum</strong>
+  </div>
+
+  <div class="right-header">
+    <i class="ri-user-line"></i> Sign In
+    <i class="ri-menu-line menu" onclick="toggleMenu()"></i>
+  </div>
+
+  <div class="menu-box" id="menu">
+  <a href="#">
+    <i class="ri-home-4-line"></i>
+    <span>Home</span>
+  </a>
+  <a href="#">
+    <i class="ri-car-line"></i>
+    <span>Search</span>
+  </a>
+  <a href="#">
+    <i class="ri-calendar-check-line"></i>
+    <span>Selection and add on</span>
+  </a>
+  <a href="#">
+    <i class="ri-customer-service-2-line"></i>
+    <span>Payment</span>
+  </a>
+  <a href="#">
+    <i class="ri-phone-line"></i>
+    <span>Confirm</span>
+  </a>
+</div>
+
+</header>
+
+<!-- STEPS -->
+<div class="steps">
+  <a href="driver.html" class="active">Selection & Driver Details</a>
+  <a href="add.html">Add-ons</a>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="card">
+    <h2>Step 2. Driver Details</h2>
+
+    <div class="input-group">
+      <input placeholder="First name">
+      <input placeholder="Last name">
+    </div>
+
+    <input placeholder="Date of Birth" style="margin-bottom:15px">
+
+    <div class="input-group">
+      <input placeholder="Phone number">
+      <input placeholder="Email">
+    </div>
+
+    <div class="input-group">
+      <input placeholder="Address">
+      <input placeholder="Country">
+    </div>
+
+    <div class="input-group">
+      <input placeholder="City">
+      <input placeholder="Zipcode">
+    </div>
+
+    <textarea placeholder="Booking comments (optional)"></textarea>
+  </div>
+
+  <!-- RIGHT -->
+  <aside class="summary">
+    <h3 class="total">Total: $302.34</h3>
+   <a href="pay.html"> <button class="book-btn">Book Now</button></a>
+
+    <div class="summary-card">
+      <img src="images/whitecar.avif">
+      <div>
+        <h4>Fiat Panda</h4>
+        <p>29.75 € / day</p>
+      </div>
+    </div>
+
+    <div class="destination">
+      <div class="dest-row">
+        <i class="ri-map-pin-line"></i>
+        <div>
+          <small>PICKUP</small>
+          <p>Malta Airport<br>Sun, 27 Jul 10:00 AM</p>
+        </div>
+      </div>
+
+      <div class="dest-row">
+        <i class="ri-map-pin-2-line"></i>
+        <div>
+          <small>RETURN</small>
+          <p>Malta Airport<br>Tue, 29 Jul 10:00 AM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="discount">
+      <h4>Discount Code</h4>
+      <div class="discount-box">
+        <input type="text" id="discountInput" placeholder="Discount code">
+        <button id="discountBtn" disabled>Apply</button>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+function toggleMenu(){
+  const menu = document.getElementById("menu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.getElementById("discountInput");
+  const button = document.getElementById("discountBtn");
+
+  input.addEventListener("input", function () {
+    if (input.value.trim().length > 2) {
+      button.classList.add("active");
+      button.disabled = false;
+    } else {
+      button.classList.remove("active");
+      button.disabled = true;
+    }
+  });
+});
+</script>
+
+</body>
+</html>

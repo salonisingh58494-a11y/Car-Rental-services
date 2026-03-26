@@ -1,0 +1,334 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family: Inter, sans-serif; }
+
+body { background:#f6f8fb; }
+
+/* HEADER */
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0077b6;
+  padding:12px 20px;
+  color:#fff;
+  position:relative;
+}
+
+.logo { display:flex; align-items:center; gap:10px; }
+
+.header-right { display:flex; gap:15px; align-items:center; cursor:pointer; }
+
+.menu {
+  display:none;
+  position:absolute;
+  top:60px;
+  right:20px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.menu a {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px;
+  color:#333;
+  text-decoration:none;
+}
+
+.menu a:hover { background:#0077b6; color:#fff; }
+
+/* STEPS */
+.steps {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:30px 0;
+}
+
+.step {
+  padding:10px 20px;
+  border-radius:30px;
+  background:#e9eef5;
+  text-decoration:none;
+  color:#333;
+}
+
+.step:hover, .step.active {
+  background:#0077b6;
+  color:#fff;
+}
+
+/* MAIN */
+.container {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:30px;
+  padding:20px;
+}
+
+.car-box {
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  display:flex;
+  gap:20px;
+}
+
+.car-box img { width:120px; }
+
+.addon {
+  background:#fff;
+  padding:20px;
+  margin-top:15px;
+  border-radius:12px;
+  display:grid;
+  grid-template-columns:40px 1fr auto auto;
+  align-items:center;
+  gap:15px;
+}
+
+.addon i {
+  font-size:22px;
+  color:#0077b6;
+}
+
+/* SWITCH */
+.switch {
+  position:relative;
+  width:45px;
+  height:24px;
+}
+.switch input { display:none; }
+.slider {
+  position:absolute;
+  background:#ccc;
+  border-radius:20px;
+  top:0; left:0; right:0; bottom:0;
+}
+.slider:before {
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  left:3px;
+  bottom:3px;
+  background:#fff;
+  border-radius:50%;
+}
+input:checked + .slider {
+  background:#0077b6;
+}
+input:checked + .slider:before {
+  transform:translateX(20px);
+}
+
+/* RIGHT */
+.right {
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+}
+
+.btn {
+  display:block;
+  text-align:center;
+  background:#0077b6;
+  color:#fff;
+  padding:12px;
+  border-radius:30px;
+  text-decoration:none;
+  margin:15px 0;
+}
+
+.summary {
+  display:flex;
+  gap:10px;
+  margin:15px 0;
+}
+
+.summary img { width:70px; }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .container { grid-template-columns:1fr; }
+}
+/* RIGHT PANEL */
+.right {
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  max-width:380px;
+}
+
+.total {
+  font-size:20px;
+  font-weight:700;
+}
+
+.right-card {
+  display:flex;
+  gap:12px;
+  margin:20px 0;
+  align-items:center;
+}
+
+.right-card img {
+  width:70px;
+}
+
+.price-details p {
+  display:flex;
+  justify-content:space-between;
+  margin:8px 0;
+  font-size:14px;
+}
+
+.discount {
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.discount input {
+  flex:1;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+.discount button {
+  padding:10px 16px;
+  border:none;
+  border-radius:8px;
+  background:#0077b6;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* RESPONSIVE FIX */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .right {
+    max-width:100%;
+    margin-top:20px;
+  }
+}
+.addon:hover {
+  border:1px solid #0077b6;
+  background:#f0f8ff;
+}
+/* DESTINATION */
+.destination {
+  margin:20px 0;
+  border-top:1px solid #eee;
+  border-bottom:1px solid #eee;
+  padding:15px 0;
+}
+
+.dest-row {
+  display:flex;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.dest-row i {
+  font-size:18px;
+  color:#0077b6;
+  margin-top:4px;
+}
+
+.dest-row p {
+  font-size:13px;
+  color:#555;
+}
+/* ===== PAYMENT MODAL ===== */
+.payment-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.payment-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+}
+
+.payment-modal h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.card-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pay-btn {
+  width: 100%;
+  background: #0a2540;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  display: none;
+  margin-top: 12px;
+  text-align: center;
+  background: #16a34a;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .payment-modal {
+    margin: 15px;
+  }
+}
+

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selection & Add-ons</title>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="pay.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="logo">
+    <img src="images/Vector (4).png">
+    <span>Logojpsum</span>
+  </div>
+
+  <div class="header-right">
+    <div class="signin">
+      <i class="ri-user-line"></i>
+      <span>Sign In</span>
+    </div>
+
+    <i class="ri-menu-line menu-btn" id="menuBtn"></i>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu" id="menu">
+    <a href="#"><i class="ri-home-4-line"></i> Home</a>
+    <a href="#"><i class="ri-information-line"></i> Driver Details</a>
+    <a href="#"><i class="ri-article-line"></i> Search</a>
+    <a href="#"><i class="ri-bank-card-line"></i> Payment</a>
+    <a href="#"><i class="ri-shopping-cart-line"></i> Confirm</a>
+  </div>
+</header>
+
+<!-- ================= STEPS ================= -->
+<section class="steps">
+  <a href="index.html" class="step active">01. Selection & Add-ons</a>
+  <a href="driver.html" class="step">02. Driver Details</a>
+</section>
+
+<!-- ================= MAIN ================= -->
+<main class="container">
+
+<!-- LEFT -->
+<section class="left">
+
+  <!-- CAR -->
+  <div class="car-box">
+    <img src="images/whitecar.avif">
+    <div>
+      <h3>Fiat Panda</h3>
+      <p>Or similar · Small Cars</p>
+      <span class="price">29.75 € / day</span>
+    </div>
+  </div>
+
+  <!-- ADDONS -->
+  <div class="addon">
+    <i class="ri-user-add-line"></i>
+    <div>
+      <h4>Additional Driver</h4>
+      <p>Add driver to your booking</p>
+    </div>
+    <span>$5.00/day</span>
+    <label class="switch">
+      <input type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="addon">
+<i class="ri-parent-line"></i>
+
+    <div>
+      <h4>Child Seat</h4>
+      <p>Universal child seat</p>
+    </div>
+    <span>$9.99/day</span>
+    <label class="switch">
+      <input type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="addon">
+    <i class="ri-map-pin-line"></i>
+    <div>
+      <h4>GPS</h4>
+      <p>GPS tracker</p>
+    </div>
+    <span>$9.99/day</span>
+    <label class="switch">
+      <input type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+</section>
+
+<aside class="right">
+
+  <h3 class="total">Total: $302.34</h3>
+
+  <a href="javascript:void(0)" class="btn" id="bookNowBtn">Book Now</a>
+
+
+  <!-- CAR SUMMARY -->
+  <div class="right-card">
+    <img src="images/whitecar.avif">
+    <div>
+      <strong>Fiat Panda</strong>
+      <p>Small Car</p>
+      <span>29.75 € / day</span>
+    </div>
+  </div>
+
+  <!-- DESTINATION -->
+  <div class="destination">
+    <div class="dest-row">
+      <i class="ri-map-pin-line"></i>
+      <div>
+        <strong>Pickup</strong>
+        <p>Malta International Airport<br>Sun, 27 Jul · 10:00 AM</p>
+      </div>
+    </div>
+
+    <div class="dest-row">
+      <i class="ri-map-pin-2-line"></i>
+      <div>
+        <strong>Return</strong>
+        <p>Malta International Airport<br>Tue, 29 Jul · 10:00 AM</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE DETAILS -->
+  <div class="price-details">
+    <p>Price for 2 days <span>59.50 €</span></p>
+    <p>Fees & taxes <span>29.75 €</span></p>
+  </div>
+
+  <!-- DISCOUNT -->
+  <div class="discount">
+    <input type="text" placeholder="Discount code">
+    <button>Apply</button>
+  </div>
+
+</aside>
+
+
+</main>
+<!-- ================= PAYMENT MODAL ================= -->
+<div class="payment-overlay" id="paymentOverlay">
+  <div class="payment-modal">
+
+    <span class="close-btn" id="closePayment">&times;</span>
+
+    <h2>Payment Details</h2>
+
+    <form id="paymentForm">
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="example@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label>Card Information</label>
+        <input type="text" placeholder="1234 1234 1234 1234" required>
+        <div class="card-row">
+          <input type="text" placeholder="MM / YY" required>
+          <input type="text" placeholder="CVC" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Cardholder Name</label>
+        <input type="text" placeholder="Full name on card" required>
+      </div>
+
+      <div class="form-group">
+        <label>Country or region</label>
+        <select>
+          <option>United States</option>
+          <option>India</option>
+          <option>United Kingdom</option>
+        </select>
+      </div>
+
+      <button type="button" class="pay-btn" id="payBtn">Pay</button>
+
+      <!-- SUBMIT AFTER PAYMENT -->
+      <a href="confirm.html" class="submit-btn" id="submitBtn">Submit</a>
+
+    </form>
+  </div>
+</div>
+
+<script src="pay.js"></script>
+</body>
+</html>
